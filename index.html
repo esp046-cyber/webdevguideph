@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Developer Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #f0f0f0;
+            padding: 1%;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            background: rgba(30, 30, 50, 0.95);
+            border-radius: 8px;
+            padding: 1%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 1.2rem;
+            color: #64ffda;
+            margin-bottom: 1%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section {
+            background: rgba(255,255,255,0.05);
+            padding: 1%;
+            margin-bottom: 1%;
+            border-left: 3px solid #64ffda;
+            border-radius: 4px;
+        }
+        
+        .section-title {
+            font-size: 0.95rem;
+            color: #bb86fc;
+            margin-bottom: 0.5%;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .section-title::before {
+            content: '▶';
+            margin-right: 8px;
+            color: #64ffda;
+            transition: transform 0.3s;
+        }
+        
+        .section-title.active::before {
+            transform: rotate(90deg);
+        }
+        
+        .task-list {
+            margin-left: 1%;
+            display: none;
+        }
+        
+        .task-list.active {
+            display: block;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #64ffda;
+            color: #1a1a2e;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.7rem;
+            line-height: 20px;
+            margin-right: 8px;
+        }
+        
+        .task-item {
+            padding: 1%;
+            margin: 0.5% 0;
+            background: rgba(100, 255, 218, 0.1);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:hover {
+            background: rgba(100, 255, 218, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .instruction-detail {
+            margin-top: 0.5%;
+            padding-left: 2%;
+            border-left: 2px solid rgba(100, 255, 218, 0.3);
+            font-size: 0.8rem;
+            color: #b0b0b0;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin: 2px;
+            font-weight: 600;
+        }
+        
+        .priority-high {
+            border-left-color: #ff6b6b;
+        }
+        
+        .priority-medium {
+            border-left-color: #ffd93d;
+        }
+        
+        .code-snippet {
+            background: #1a1a2e;
+            padding: 1%;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            overflow-x: auto;
+            margin: 0.5% 0;
+            border: 1px solid #64ffda;
+        }
+        
+        .highlight {
+            color: #64ffda;
+            font-weight: 600;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 1%;
+        }
+        
+        .checklist li {
+            padding: 0.3% 0;
+            font-size: 0.8rem;
+        }
+        
+        .checklist li::before {
+            content: '☐ ';
+            color: #64ffda;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 0.85rem;
+            }
+            .task-item {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇵🇭 Filipino Web Developer Guide 2026</h1>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">1. Content Enhancement & UX Design</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Audit Current Content</strong>
+                    <div class="instruction-detail">
+                        • Analyze existing pages, images, and copy<br>
+                        • Identify outdated or missing information<br>
+                        • Check for broken links and missing alt tags
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Design System Setup</strong>
+                    <div class="instruction-detail">
+                        • Create consistent color palette (brand colors)<br>
+                        • Define typography hierarchy (H1-H6, body text)<br>
+                        • Establish spacing rules (margins, padding)<br>
+                        • Design button styles and hover states
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Figma</span>
+                        <span class="tech-badge">CSS Variables</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Image Optimization</strong>
+                    <div class="instruction-detail">
+                        • Compress images (TinyPNG, ImageOptim)<br>
+                        • Use WebP format with fallbacks<br>
+                        • Implement lazy loading<br>
+                        • Add descriptive alt text for SEO
+                    </div>
+                    <div class="code-snippet">&lt;img loading="lazy" src="image.webp" alt="Descriptive text"&gt;</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">WordPress/Elementor Implementation</strong>
+                    <div class="instruction-detail">
+                        • Install necessary plugins (Elementor Pro, WPRocket)<br>
+                        • Create custom templates<br>
+                        • Build reusable widgets and sections<br>
+                        • Set up dynamic content fields
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">2. Secure Payment System Integration</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Choose Payment Gateway</strong>
+                    <div class="instruction-detail">
+                        <strong>For Filipino clients:</strong><br>
+                        • PayMaya Business (cards, e-wallets, bank transfers)<br>
+                        • GCash for Business (most popular in PH)<br>
+                        • PayPal (international transactions)<br>
+                        • Stripe (global coverage, developer-friendly)
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">API Integration Steps</strong>
+                    <div class="instruction-detail">
+                        1. Register merchant account with chosen gateway<br>
+                        2. Obtain API keys (test and live)<br>
+                        3. Install SSL certificate (required)<br>
+                        4. Set up webhook endpoints for payment status
+                    </div>
+                    <div class="code-snippet">// PayMaya PHP Integration<br>require 'vendor/autoload.php';<br>$paymaya = new PayMaya\PayMayaSDK('pk-test-key', 'sk-test-key');<br>$checkout = $paymaya->checkout->create($payment_data);</div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">PHP</span>
+                        <span class="tech-badge">SSL/TLS</span>
+                        <span class="tech-badge">Webhook</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Security Implementation</strong>
+                    <div class="instruction-detail">
+                        • Validate all input data (sanitize, escape)<br>
+                        • Never store card details on your server<br>
+                        • Use tokenization for recurring payments<br>
+                        • Implement 2FA for admin access<br>
+                        • Log all transactions with IP tracking
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Testing Checklist</strong>
+                    <ul class="checklist">
+                        <li>Test successful payment flow</li>
+                        <li>Test declined payment handling</li>
+                        <li>Test refund process</li>
+                        <li>Verify email notifications</li>
+                        <li>Check transaction logs</li>
+                        <li>Test on multiple devices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">3. Virtual Tour Integration (360°)</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Capture 360° Photos</strong>
+                    <div class="instruction-detail">
+                        • Use 360° camera (Insta360, Ricoh Theta) or smartphone app<br>
+                        • Take photos of all key areas of facility<br>
+                        • Ensure good lighting and clean space<br>
+                        • Shoot from 5-6 feet height for best viewing
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Choose Virtual Tour Software</strong>
+                    <div class="instruction-detail">
+                        <strong>Recommended options:</strong><br>
+                        • Pannellum (free, open-source, HTML5-based)<br>
+                        • Marzipano (Google's tool, very smooth)<br>
+                        • Photo Sphere Viewer (lightweight)<br>
+                        • Kuula (paid, user-friendly dashboard)
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Pannellum.js</span>
+                        <span class="tech-badge">WebGL</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Implementation Code</strong>
+                    <div class="code-snippet">&lt;!-- Pannellum Integration --&gt;<br>&lt;link rel="stylesheet" href="pannellum.css"&gt;<br>&lt;script src="pannellum.js"&gt;&lt;/script&gt;<br>&lt;div id="panorama"&gt;&lt;/div&gt;<br>&lt;script&gt;<br>pannellum.viewer('panorama', {<br>&nbsp;&nbsp;type: "equirectangular",<br>&nbsp;&nbsp;panorama: "facility-360.jpg",<br>&nbsp;&nbsp;autoLoad: true,<br>&nbsp;&nbsp;hotSpots: [{<br>&nbsp;&nbsp;&nbsp;&nbsp;pitch: 0, yaw: 120,<br>&nbsp;&nbsp;&nbsp;&nbsp;type: "scene",<br>&nbsp;&nbsp;&nbsp;&nbsp;text: "Next Room"<br>&nbsp;&nbsp;}]<br>});<br>&lt;/script&gt;</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Add Interactive Features</strong>
+                    <div class="instruction-detail">
+                        • Create hotspots linking to different rooms<br>
+                        • Add info markers with descriptions<br>
+                        • Include floor plan navigation<br>
+                        • Add background music (optional)<br>
+                        • Enable fullscreen mode
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">4. Responsive Design & Performance</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Mobile-First Approach</strong>
+                    <div class="instruction-detail">
+                        • Design for mobile screens first (320px+)<br>
+                        • Use flexible grids and flexbox/grid<br>
+                        • Test on actual devices (not just browser tools)
+                    </div>
+                    <div class="code-snippet">/* Mobile First CSS */<br>.container { width: 100%; padding: 10px; }<br>@media (min-width: 768px) {<br>&nbsp;&nbsp;.container { max-width: 720px; }<br>}<br>@media (min-width: 1200px) {<br>&nbsp;&nbsp;.container { max-width: 1140px; }<br>}</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Performance Optimization</strong>
+                    <div class="instruction-detail">
+                        • Minify CSS, JS, and HTML<br>
+                        • Enable Gzip compression<br>
+                        • Use CDN for static assets<br>
+                        • Implement browser caching<br>
+                        • Remove unused CSS/JS<br>
+                        • Defer non-critical JavaScript
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">WP Rocket</span>
+                        <span class="tech-badge">Cloudflare</span>
+                        <span class="tech-badge">GTmetrix</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Testing Protocol</strong>
+                    <ul class="checklist">
+                        <li>Test on Chrome, Firefox, Safari, Edge</li>
+                        <li>Test on iOS and Android devices</li>
+                        <li>Check loading speed (target: under 3 seconds)</li>
+                        <li>Verify touch interactions work smoothly</li>
+                        <li>Test forms on mobile keyboards</li>
+                        <li>Check readability without zooming</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">5. Clean Code Standards</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">HTML Best Practices</strong>
+                    <div class="instruction-detail">
+                        • Use semantic HTML5 tags (header, nav, main, footer)<br>
+                        • Proper heading hierarchy (one H1 per page)<br>
+                        • Add ARIA labels for accessibility<br>
+                        • Validate HTML with W3C validator
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">CSS Organization</strong>
+                    <div class="instruction-detail">
+                        • Use BEM naming convention<br>
+                        • Group related styles together<br>
+                        • Use CSS variables for repeated values<br>
+                        • Comment complex sections
+                    </div>
+                    <div class="code-snippet">/* BEM Example */<br>.card { }<br>.card__title { }<br>.card__title--large { }<br>.card--featured { }</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">JavaScript Guidelines</strong>
+                    <div class="instruction-detail">
+                        • Use ES6+ syntax (const, let, arrow functions)<br>
+                        • Add comments for complex logic<br>
+                        • Handle errors with try-catch<br>
+                        • Use meaningful variable names
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">PHP Standards</strong>
+                    <div class="instruction-detail">
+                        • Follow WordPress Coding Standards<br>
+                        • Sanitize all user inputs<br>
+                        • Use prepared statements for database queries<br>
+                        • Document functions with PHPDoc
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">6. Marketing Team Collaboration</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Communication Workflow</strong>
+                    <div class="instruction-detail">
+                        • Set up regular sync meetings (weekly)<br>
+                        • Use project management tool (Trello, Asana)<br>
+                        • Create shared content calendar<br>
+                        • Document brand guidelines
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Content Management</strong>
+                    <div class="instruction-detail">
+                        • Train marketing team on WordPress editor<br>
+                        • Create custom post types for campaigns<br>
+                        • Set up user roles and permissions<br>
+                        • Build reusable content blocks
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Analytics Integration</strong>
+                    <div class="instruction-detail">
+                        • Install Google Analytics 4<br>
+                        • Set up conversion tracking<br>
+                        • Create custom dashboards<br>
+                        • Track campaign performance
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">GA4</span>
+                        <span class="tech-badge">Google Tag Manager</span>
+                        <span class="tech-badge">Meta Pixel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">7. SEO Optimization</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Keyword Research</strong>
+                    <div class="instruction-detail">
+                        • Use Google Keyword Planner (free)<br>
+                        • Research Filipino/Tagalog keywords for local market<br>
+                        • Target long-tail keywords (3-5 words)<br>
+                        • Analyze competitor keywords<br>
+                        • Focus on search intent (informational, transactional)
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Google Keyword Planner</span>
+                        <span class="tech-badge">Ubersuggest</span>
+                        <span class="tech-badge">AnswerThePublic</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">On-Page SEO Implementation</strong>
+                    <div class="instruction-detail">
+                        • Write unique meta titles (50-60 characters)<br>
+                        • Create compelling meta descriptions (150-160 characters)<br>
+                        • Use H1 tag only once per page with primary keyword<br>
+                        • Structure content with H2-H6 headings<br>
+                        • Add alt text to all images with keywords<br>
+                        • Create SEO-friendly URLs (short, descriptive)
+                    </div>
+                    <div class="code-snippet">&lt;!-- Meta Tags Example --&gt;<br>&lt;title&gt;Best Web Development Services Philippines 2026&lt;/title&gt;<br>&lt;meta name="description" content="Professional web design, e-commerce, and SEO services in Metro Manila. Fast, responsive websites for Filipino businesses."&gt;<br>&lt;meta name="keywords" content="web development philippines, manila web design"&gt;</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Schema Markup (Structured Data)</strong>
+                    <div class="instruction-detail">
+                        • Add Organization schema for business info<br>
+                        • Implement LocalBusiness schema for PH address<br>
+                        • Use Product schema for e-commerce items<br>
+                        • Add BreadcrumbList for navigation<br>
+                        • Test with Google Rich Results Test tool
+                    </div>
+                    <div class="code-snippet">&lt;script type="application/ld+json"&gt;<br>{<br>&nbsp;&nbsp;"@context": "https://schema.org",<br>&nbsp;&nbsp;"@type": "LocalBusiness",<br>&nbsp;&nbsp;"name": "Your Business Name",<br>&nbsp;&nbsp;"address": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"@type": "PostalAddress",<br>&nbsp;&nbsp;&nbsp;&nbsp;"streetAddress": "123 EDSA",<br>&nbsp;&nbsp;&nbsp;&nbsp;"addressLocality": "Quezon City",<br>&nbsp;&nbsp;&nbsp;&nbsp;"postalCode": "1100",<br>&nbsp;&nbsp;&nbsp;&nbsp;"addressCountry": "PH"<br>&nbsp;&nbsp;}<br>}<br>&lt;/script&gt;</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Technical SEO</strong>
+                    <div class="instruction-detail">
+                        • Generate XML sitemap (use Yoast SEO plugin)<br>
+                        • Submit sitemap to Google Search Console<br>
+                        • Create robots.txt file<br>
+                        • Fix broken links (use Broken Link Checker)<br>
+                        • Implement canonical URLs<br>
+                        • Set up 301 redirects for old pages
+                    </div>
+                    <div class="code-snippet"># robots.txt Example<br>User-agent: *<br>Allow: /<br>Disallow: /wp-admin/<br>Disallow: /wp-login.php<br>Sitemap: https://yoursite.com/sitemap.xml</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Local SEO (Philippines)</strong>
+                    <div class="instruction-detail">
+                        • Create Google Business Profile (formerly Google My Business)<br>
+                        • Add business to Philippine directories (Yellow Pages PH)<br>
+                        • Get listed on Filipino business directories<br>
+                        • Build local citations (NAP consistency)<br>
+                        • Encourage customer reviews
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Google Business Profile</span>
+                        <span class="tech-badge">Bing Places</span>
+                        <span class="tech-badge">Local Listings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">8. Database Management</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">MySQL Database Optimization</strong>
+                    <div class="instruction-detail">
+                        • Remove post revisions (keep last 3 only)<br>
+                        • Delete spam comments and trashed items<br>
+                        • Optimize database tables (use WP-Optimize)<br>
+                        • Clean transients and expired data<br>
+                        • Add database indexes for frequently queried columns
+                    </div>
+                    <div class="code-snippet">-- WordPress Config: Limit Post Revisions<br>define('WP_POST_REVISIONS', 3);<br><br>-- Optimize All Tables<br>OPTIMIZE TABLE wp_posts, wp_postmeta, wp_options;</div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">WP-Optimize</span>
+                        <span class="tech-badge">phpMyAdmin</span>
+                        <span class="tech-badge">MySQL</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Backup Strategy</strong>
+                    <div class="instruction-detail">
+                        <strong>Automated Backups Schedule:</strong><br>
+                        • <strong>Daily:</strong> Database backup (automatic)<br>
+                        • <strong>Weekly:</strong> Full site backup (files + database)<br>
+                        • <strong>Before updates:</strong> Manual backup<br>
+                        • <strong>Storage:</strong> Keep 30 days of backups minimum<br>
+                        • <strong>Locations:</strong> Cloud (Google Drive, Dropbox) + local copy
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">UpdraftPlus</span>
+                        <span class="tech-badge">BackupBuddy</span>
+                        <span class="tech-badge">Google Drive</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Database Backup Process</strong>
+                    <div class="instruction-detail">
+                        <strong>Using phpMyAdmin:</strong><br>
+                        1. Login to cPanel/hosting panel<br>
+                        2. Open phpMyAdmin<br>
+                        3. Select your database<br>
+                        4. Click "Export" tab<br>
+                        5. Choose "Quick" method, SQL format<br>
+                        6. Click "Go" to download .sql file<br>
+                        <br>
+                        <strong>Using WP-CLI (command line):</strong><br>
+                        wp db export backup-$(date +%Y%m%d).sql
+                    </div>
+                    <div class="code-snippet">// Automated PHP Backup Script<br>$filename = 'backup-' . date('Y-m-d') . '.sql';<br>exec("mysqldump -u username -p password database &gt; $filename");<br>// Upload to cloud storage</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Database Migration</strong>
+                    <div class="instruction-detail">
+                        <strong>Local to Production Steps:</strong><br>
+                        1. Export database from local (phpMyAdmin)<br>
+                        2. Upload .sql file to production server<br>
+                        3. Import via phpMyAdmin on production<br>
+                        4. Update wp_options table (siteurl, home)<br>
+                        5. Run search-replace for URLs (use Better Search Replace plugin)<br>
+                        6. Clear cache and test thoroughly
+                    </div>
+                    <div class="code-snippet">-- Update Site URLs After Migration<br>UPDATE wp_options SET option_value = 'https://newdomain.com' <br>WHERE option_name = 'siteurl' OR option_name = 'home';</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Database Security</strong>
+                    <div class="instruction-detail">
+                        • Change default 'wp_' table prefix to custom prefix<br>
+                        • Use strong database password (16+ characters)<br>
+                        • Restrict database user permissions (no GRANT)<br>
+                        • Disable remote MySQL access<br>
+                        • Regular security audits
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">9. Security Hardening</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">SSL/HTTPS Setup</strong>
+                    <div class="instruction-detail">
+                        • Install SSL certificate (Let's Encrypt is free)<br>
+                        • Force HTTPS redirect in .htaccess<br>
+                        • Update internal links to HTTPS<br>
+                        • Check mixed content warnings<br>
+                        • Test SSL configuration (SSL Labs test)
+                    </div>
+                    <div class="code-snippet"># .htaccess: Force HTTPS Redirect<br>RewriteEngine On<br>RewriteCond %{HTTPS} off<br>RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Let's Encrypt</span>
+                        <span class="tech-badge">SSL Labs</span>
+                        <span class="tech-badge">Cloudflare SSL</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">WordPress Security Plugins</strong>
+                    <div class="instruction-detail">
+                        <strong>Install one of these:</strong><br>
+                        • <strong>Wordfence Security:</strong> Firewall, malware scanner, 2FA<br>
+                        • <strong>Sucuri Security:</strong> Security hardening, monitoring<br>
+                        • <strong>iThemes Security:</strong> 50+ security features<br>
+                        <br>
+                        <strong>Essential features to enable:</strong><br>
+                        • Login attempt limiting (max 3 tries)<br>
+                        • Two-factor authentication (2FA)<br>
+                        • File change detection<br>
+                        • Malware scanning (weekly)
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Login Protection</strong>
+                    <div class="instruction-detail">
+                        • Change default admin username (never use "admin")<br>
+                        • Use strong passwords (16+ characters, mixed case, numbers, symbols)<br>
+                        • Enable two-factor authentication (Google Authenticator)<br>
+                        • Limit login attempts (block after 3 failed tries)<br>
+                        • Change wp-login.php URL (use WPS Hide Login)<br>
+                        • Add CAPTCHA to login page
+                    </div>
+                    <div class="code-snippet">// wp-config.php: Disable File Editing<br>define('DISALLOW_FILE_EDIT', true);<br><br>// Limit Login Attempts<br>define('WP_FAIL2BAN_LOG_PINGBACKS', true);</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Firewall Configuration</strong>
+                    <div class="instruction-detail">
+                        <strong>Web Application Firewall (WAF):</strong><br>
+                        • Use Cloudflare free plan (5 firewall rules)<br>
+                        • Block suspicious IPs and countries<br>
+                        • Enable DDoS protection<br>
+                        • Set up rate limiting<br>
+                        <br>
+                        <strong>Server-level firewall:</strong><br>
+                        • Install ModSecurity (Apache) or Fail2Ban<br>
+                        • Block common attack patterns<br>
+                        • Monitor access logs for suspicious activity
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Cloudflare</span>
+                        <span class="tech-badge">ModSecurity</span>
+                        <span class="tech-badge">Fail2Ban</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">File Permissions</strong>
+                    <div class="instruction-detail">
+                        <strong>Correct WordPress permissions:</strong><br>
+                        • Folders: 755 (rwxr-xr-x)<br>
+                        • Files: 644 (rw-r--r--)<br>
+                        • wp-config.php: 440 or 400 (most secure)<br>
+                        <br>
+                        <strong>Never use:</strong> 777 permissions (security risk)
+                    </div>
+                    <div class="code-snippet"># SSH: Set Correct Permissions<br>find /path/to/wordpress/ -type d -exec chmod 755 {} \;<br>find /path/to/wordpress/ -type f -exec chmod 644 {} \;<br>chmod 440 wp-config.php</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">6</span><strong class="highlight">Regular Security Audits</strong>
+                    <ul class="checklist">
+                        <li>Update WordPress core, plugins, themes (monthly)</li>
+                        <li>Remove unused plugins and themes</li>
+                        <li>Scan for malware (weekly)</li>
+                        <li>Review user accounts (remove inactive users)</li>
+                        <li>Check file integrity</li>
+                        <li>Monitor error logs for suspicious activity</li>
+                        <li>Review security plugin reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">10. Git Version Control</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Repository Setup</strong>
+                    <div class="instruction-detail">
+                        <strong>Initial Git Setup:</strong><br>
+                        1. Install Git on your computer<br>
+                        2. Create account on GitHub/GitLab/Bitbucket<br>
+                        3. Initialize repository in project folder<br>
+                        4. Create .gitignore file (exclude sensitive files)<br>
+                        5. Make initial commit
+                    </div>
+                    <div class="code-snippet"># Initialize Git Repository<br>cd /path/to/project<br>git init<br>git add .<br>git commit -m "Initial commit"<br><br># Connect to Remote Repository<br>git remote add origin https://github.com/username/repo.git<br>git push -u origin main</div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">GitHub</span>
+                        <span class="tech-badge">GitLab</span>
+                        <span class="tech-badge">Bitbucket</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">.gitignore Configuration</strong>
+                    <div class="instruction-detail">
+                        <strong>Files to exclude from Git:</strong><br>
+                        • wp-config.php (contains database credentials)<br>
+                        • /wp-content/uploads/ (media files, too large)<br>
+                        • /wp-content/cache/<br>
+                        • .env files (environment variables)<br>
+                        • node_modules/ (if using npm)<br>
+                        • *.log files
+                    </div>
+                    <div class="code-snippet"># .gitignore for WordPress<br>wp-config.php<br>wp-content/uploads/<br>wp-content/cache/<br>*.log<br>.env<br>.DS_Store<br>node_modules/<br>*.sql<br>*.sql.gz</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Branching Strategy</strong>
+                    <div class="instruction-detail">
+                        <strong>Recommended branch structure:</strong><br>
+                        • <strong>main/master:</strong> Production-ready code<br>
+                        • <strong>staging:</strong> Testing before production<br>
+                        • <strong>development:</strong> Active development work<br>
+                        • <strong>feature/[name]:</strong> New features (e.g., feature/payment-gateway)<br>
+                        • <strong>hotfix/[name]:</strong> Emergency fixes<br>
+                        <br>
+                        <strong>Workflow:</strong> Create feature branch → develop → merge to staging → test → merge to main
+                    </div>
+                    <div class="code-snippet"># Create and Switch to Feature Branch<br>git checkout -b feature/virtual-tour<br><br># Work on feature, commit changes<br>git add .<br>git commit -m "Add 360 virtual tour integration"<br><br># Push to remote<br>git push origin feature/virtual-tour<br><br># Merge to development branch<br>git checkout development<br>git merge feature/virtual-tour</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Commit Best Practices</strong>
+                    <div class="instruction-detail">
+                        <strong>Good commit message format:</strong><br>
+                        • Use present tense ("Add feature" not "Added feature")<br>
+                        • Be specific and descriptive<br>
+                        • Keep first line under 50 characters<br>
+                        • Add detailed description if needed<br>
+                        <br>
+                        <strong>Examples:</strong><br>
+                        ✅ "Add PayMaya payment integration"<br>
+                        ✅ "Fix mobile navigation menu bug"<br>
+                        ✅ "Update SEO meta tags for all pages"<br>
+                        ❌ "Updates" (too vague)<br>
+                        ❌ "Fixed stuff" (not descriptive)
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Deployment Workflow</strong>
+                    <div class="instruction-detail">
+                        <strong>Manual Deployment:</strong><br>
+                        1. Commit all changes to development branch<br>
+                        2. Merge to staging branch<br>
+                        3. Deploy to staging server via FTP/SSH<br>
+                        4. Test thoroughly on staging<br>
+                        5. Merge staging to main branch<br>
+                        6. Deploy to production server<br>
+                        7. Tag release version (git tag v1.0.0)<br>
+                        <br>
+                        <strong>Automated Deployment (CI/CD):</strong><br>
+                        • Use GitHub Actions, GitLab CI, or Bitbucket Pipelines<br>
+                        • Auto-deploy on push to main branch<br>
+                        • Run tests before deployment
+                    </div>
+                    <div class="code-snippet"># Tag a Release<br>git tag -a v1.0.0 -m "Version 1.0.0 - Initial release"<br>git push origin v1.0.0<br><br># Deploy via SSH (example)<br>ssh user@server "cd /var/www && git pull origin main"</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">6</span><strong class="highlight">Common Git Commands</strong>
+                    <div class="code-snippet"># Check Status<br>git status<br><br># View Changes<br>git diff<br><br># View Commit History<br>git log --oneline<br><br># Undo Last Commit (keep changes)<br>git reset --soft HEAD~1<br><br># Discard Changes in File<br>git checkout -- filename.php<br><br># Pull Latest Changes<br>git pull origin main<br><br># Resolve Merge Conflicts<br>git merge feature/branch<br># (edit conflicted files)<br>git add .<br>git commit -m "Resolve merge conflicts"</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">11. Client Communication & Project Management</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Initial Client Meeting</strong>
+                    <div class="instruction-detail">
+                        <strong>Questions to ask client:</strong><br>
+                        • What is the primary goal of the website?<br>
+                        • Who is the target audience?<br>
+                        • What features are must-haves vs nice-to-haves?<br>
+                        • Do you have existing branding (logo, colors)?<br>
+                        • What is your budget and timeline?<br>
+                        • Who will maintain the website after launch?<br>
+                        • Do you have website examples you like?<br>
+                        • What content will you provide?
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Project Scope Document</strong>
+                    <div class="instruction-detail">
+                        <strong>Create detailed scope including:</strong><br>
+                        • Project objectives and deliverables<br>
+                        • Number of pages and features<br>
+                        • Design mockups (how many revisions)<br>
+                        • Responsive design (mobile, tablet, desktop)<br>
+                        • Content creation responsibility<br>
+                        • Timeline with milestones<br>
+                        • Payment terms (deposit, milestones, final)<br>
+                        • What's NOT included (out of scope)
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Google Docs</span>
+                        <span class="tech-badge">DocuSign</span>
+                        <span class="tech-badge">PDF Contract</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Progress Reporting</strong>
+                    <div class="instruction-detail">
+                        <strong>Weekly update format:</strong><br>
+                        • Completed tasks this week<br>
+                        • Current tasks in progress<br>
+                        • Upcoming tasks for next week<br>
+                        • Any blockers or issues<br>
+                        • Request for client feedback/approvals<br>
+                        • Share staging site link for review<br>
+                        <br>
+                        <strong>Communication channels:</strong> Email, Viber, WhatsApp, Zoom meetings
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Client Feedback Management</strong>
+                    <div class="instruction-detail">
+                        • Use project management tools (Trello, Asana, ClickUp)<br>
+                        • Create feedback forms for design reviews<br>
+                        • Set revision limits (e.g., 2-3 rounds)<br>
+                        • Document all change requests<br>
+                        • Get written approval for major changes<br>
+                        • Charge extra for out-of-scope requests
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Project Handoff</strong>
+                    <div class="instruction-detail">
+                        <strong>Deliver to client:</strong><br>
+                        • Admin login credentials (temporary password)<br>
+                        • Website documentation (how to update content)<br>
+                        • Video tutorials for common tasks<br>
+                        • Hosting and domain access<br>
+                        • Source files and design assets<br>
+                        • Analytics setup and access<br>
+                        • Maintenance plan options<br>
+                        • Support period (30-90 days free support)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">12. Testing & QA Checklist</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Functionality Testing</strong>
+                    <ul class="checklist">
+                        <li>All links work (no 404 errors)</li>
+                        <li>Navigation menu functions correctly</li>
+                        <li>Contact forms submit successfully</li>
+                        <li>Search functionality works</li>
+                        <li>Payment gateway processes test transactions</li>
+                        <li>User registration/login works</li>
+                        <li>Shopping cart adds/removes items</li>
+                        <li>File uploads work properly</li>
+                        <li>Email notifications send correctly</li>
+                    </ul>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Cross-Browser Testing</strong>
+                    <div class="instruction-detail">
+                        <strong>Test on these browsers:</strong><br>
+                        • Google Chrome (latest version)<br>
+                        • Mozilla Firefox (latest version)<br>
+                        • Safari (Mac/iOS)<br>
+                        • Microsoft Edge<br>
+                        • Samsung Internet (popular in PH)<br>
+                        <br>
+                        <strong>Check for:</strong> Layout consistency, JavaScript functionality, CSS rendering
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">BrowserStack</span>
+                        <span class="tech-badge">LambdaTest</span>
+                        <span class="tech-badge">CrossBrowserTesting</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Mobile Responsiveness</strong>
+                    <ul class="checklist">
+                        <li>Test on actual Android devices (Samsung, Xiaomi)</li>
+                        <li>Test on iOS devices (iPhone, iPad)</li>
+                        <li>Check portrait and landscape orientations</li>
+                        <li>Verify touch targets are 44x44px minimum</li>
+                        <li>Test hamburger menu functionality</li>
+                        <li>Check text readability without zooming</li>
+                        <li>Verify images scale properly</li>
+                        <li>Test forms on mobile keyboards</li>
+                    </ul>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Performance Testing</strong>
+                    <div class="instruction-detail">
+                        <strong>Use these tools:</strong><br>
+                        • Google PageSpeed Insights (target: 90+ score)<br>
+                        • GTmetrix (target: Grade A, load time under 3s)<br>
+                        • Pingdom Tools<br>
+                        • WebPageTest<br>
+                        <br>
+                        <strong>Check metrics:</strong><br>
+                        • First Contentful Paint (FCP): under 1.8s<br>
+                        • Largest Contentful Paint (LCP): under 2.5s<br>
+                        • Cumulative Layout Shift (CLS): under 0.1<br>
+                        • Time to Interactive (TTI): under 3.8s
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Accessibility Testing (WCAG 2.1)</strong>
+                    <ul class="checklist">
+                        <li>All images have alt text</li>
+                        <li>Proper heading structure (H1-H6)</li>
+                        <li>Color contrast ratio 4.5:1 minimum</li>
+                        <li>Forms have labels and error messages</li>
+                        <li>Keyboard navigation works (Tab key)</li>
+                        <li>Focus indicators visible</li>
+                        <li>No flashing content</li>
+                        <li>ARIA labels for screen readers</li>
+                    </ul>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">WAVE</span>
+                        <span class="tech-badge">Axe DevTools</span>
+                        <span class="tech-badge">Lighthouse</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">6</span><strong class="highlight">SEO Audit</strong>
+                    <ul class="checklist">
+                        <li>All pages have unique meta titles</li>
+                        <li>All pages have meta descriptions</li>
+                        <li>Proper heading hierarchy</li>
+                        <li>XML sitemap generated and submitted</li>
+                        <li>Robots.txt configured correctly</li>
+                        <li>Canonical URLs set</li>
+                        <li>Schema markup implemented</li>
+                        <li>Images have descriptive filenames</li>
+                        <li>No broken internal/external links</li>
+                    </ul>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">7</span><strong class="highlight">Security Testing</strong>
+                    <ul class="checklist">
+                        <li>SSL certificate installed and valid</li>
+                        <li>All pages load via HTTPS</li>
+                        <li>Admin area protected (strong password, 2FA)</li>
+                        <li>File permissions set correctly</li>
+                        <li>wp-config.php secured</li>
+                        <li>Security plugin installed and configured</li>
+                        <li>Backup system working</li>
+                        <li>SQL injection protection active</li>
+                    </ul>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">8</span><strong class="highlight">User Acceptance Testing (UAT)</strong>
+                    <div class="instruction-detail">
+                        • Have client test all functionality<br>
+                        • Create test scenarios for key user journeys<br>
+                        • Get feedback from 3-5 real users<br>
+                        • Fix critical issues before launch<br>
+                        • Document known minor issues for post-launch<br>
+                        • Get final written approval from client
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-medium">
+            <div class="section-title" onclick="toggleSection(this)">13. Maintenance Schedule</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">Daily Maintenance Tasks</strong>
+                    <div class="instruction-detail">
+                        • Check website uptime (use UptimeRobot - free)<br>
+                        • Monitor error logs for issues<br>
+                        • Check for failed backup notifications<br>
+                        • Review security alerts (Wordfence emails)<br>
+                        • Moderate user comments (if applicable)<br>
+                        • Check contact form submissions
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">UptimeRobot</span>
+                        <span class="tech-badge">Pingdom</span>
+                        <span class="tech-badge">StatusCake</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Weekly Maintenance Tasks</strong>
+                    <div class="instruction-detail">
+                        • Update WordPress plugins (test on staging first)<br>
+                        • Check for WordPress core updates<br>
+                        • Review website analytics (traffic, bounce rate)<br>
+                        • Run malware scan (Wordfence/Sucuri)<br>
+                        • Check for broken links (Broken Link Checker)<br>
+                        • Verify backups are completing successfully<br>
+                        • Test contact forms and payment gateway<br>
+                        • Review page speed scores
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Monthly Maintenance Tasks</strong>
+                    <div class="instruction-detail">
+                        • Update WordPress core (after testing)<br>
+                        • Update theme (test thoroughly)<br>
+                        • Optimize database (WP-Optimize)<br>
+                        • Check and renew SSL certificate if needed<br>
+                        • Review hosting disk space usage<br>
+                        • Audit user accounts (remove inactive)<br>
+                        • Check for plugin vulnerabilities<br>
+                        • Review and archive old backups<br>
+                        • Run comprehensive security scan<br>
+                        • Check for outdated PHP version
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Quarterly Maintenance Tasks</strong>
+                    <div class="instruction-detail">
+                        • Full website audit (SEO, performance, security)<br>
+                        • Review and update content for accuracy<br>
+                        • Test all site functionality end-to-end<br>
+                        • Update privacy policy and terms (if needed)<br>
+                        • Review Google Analytics goals and conversions<br>
+                        • Check for dead pages and redirect them<br>
+                        • Review hosting plan (upgrade if needed)<br>
+                        • Audit all third-party integrations
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Update Procedures</strong>
+                    <div class="instruction-detail">
+                        <strong>Safe update process:</strong><br>
+                        1. Take full backup before updates<br>
+                        2. Update on staging site first<br>
+                        3. Test all functionality on staging<br>
+                        4. If stable, update production site<br>
+                        5. Monitor for 24 hours after updates<br>
+                        6. Keep previous version backup for 7 days<br>
+                        <br>
+                        <strong>If update breaks site:</strong><br>
+                        • Activate WordPress maintenance mode<br>
+                        • Restore from backup immediately<br>
+                        • Investigate issue on staging<br>
+                        • Contact plugin/theme support
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">6</span><strong class="highlight">Maintenance Pricing (PH Market)</strong>
+                    <div class="instruction-detail">
+                        <strong>Standard rates for Filipino clients:</strong><br>
+                        • <strong>Basic:</strong> ₱3,000-5,000/month (updates, backups, monitoring)<br>
+                        • <strong>Standard:</strong> ₱8,000-12,000/month (+ security, optimization)<br>
+                        • <strong>Premium:</strong> ₱15,000-25,000/month (+ content updates, SEO)<br>
+                        • <strong>Hourly Rate:</strong> ₱500-1,500/hour for ad-hoc work<br>
+                        <br>
+                        <strong>Annual contracts:</strong> Offer 10-15% discount
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section priority-high">
+            <div class="section-title" onclick="toggleSection(this)">14. Troubleshooting Guide</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <span class="step-number">1</span><strong class="highlight">White Screen of Death (WSOD)</strong>
+                    <div class="instruction-detail">
+                        <strong>Causes:</strong> Plugin conflict, theme error, memory limit<br>
+                        <br>
+                        <strong>Solutions:</strong><br>
+                        1. Enable debug mode in wp-config.php<br>
+                        2. Deactivate all plugins via FTP/phpMyAdmin<br>
+                        3. Switch to default theme (Twenty Twenty-Four)<br>
+                        4. Increase PHP memory limit to 256MB<br>
+                        5. Check error logs in /wp-content/debug.log<br>
+                        6. Restore from recent backup if nothing works
+                    </div>
+                    <div class="code-snippet">// wp-config.php: Enable Debug Mode<br>define('WP_DEBUG', true);<br>define('WP_DEBUG_LOG', true);<br>define('WP_DEBUG_DISPLAY', false);<br><br>// Increase Memory Limit<br>define('WP_MEMORY_LIMIT', '256M');</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">2</span><strong class="highlight">Internal Server Error (500)</strong>
+                    <div class="instruction-detail">
+                        <strong>Common causes:</strong><br>
+                        • Corrupted .htaccess file<br>
+                        • PHP memory limit exceeded<br>
+                        • Plugin/theme conflict<br>
+                        <br>
+                        <strong>Fix steps:</strong><br>
+                        1. Rename .htaccess file (test if site loads)<br>
+                        2. Generate new .htaccess (Settings → Permalinks → Save)<br>
+                        3. Check PHP error logs on server<br>
+                        4. Increase PHP memory and max execution time<br>
+                        5. Deactivate recently installed plugins
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">3</span><strong class="highlight">Database Connection Error</strong>
+                    <div class="instruction-detail">
+                        <strong>Error message:</strong> "Error establishing a database connection"<br>
+                        <br>
+                        <strong>Solutions:</strong><br>
+                        1. Verify database credentials in wp-config.php<br>
+                        2. Check if database server is running<br>
+                        3. Repair database (add to wp-config.php)<br>
+                        4. Contact hosting support (database may be down)<br>
+                        5. Check if database user has correct permissions
+                    </div>
+                    <div class="code-snippet">// wp-config.php: Enable Database Repair<br>define('WP_ALLOW_REPAIR', true);<br>// Then visit: yoursite.com/wp-admin/maint/repair.php</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">4</span><strong class="highlight">Locked Out of Admin</strong>
+                    <div class="instruction-detail">
+                        <strong>Solutions by scenario:</strong><br>
+                        • <strong>Forgot password:</strong> Use "Lost your password?" link<br>
+                        • <strong>Email not working:</strong> Reset via phpMyAdmin<br>
+                        • <strong>Too many login attempts:</strong> Delete lockout files via FTP<br>
+                        • <strong>Changed site URL:</strong> Update wp_options table<br>
+                        • <strong>Security plugin blocked you:</strong> Delete plugin folder via FTP
+                    </div>
+                    <div class="code-snippet">-- phpMyAdmin: Reset Password<br>UPDATE wp_users SET user_pass = MD5('newpassword') <br>WHERE user_login = 'admin';</div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">5</span><strong class="highlight">Plugin/Theme Conflicts</strong>
+                    <div class="instruction-detail">
+                        <strong>Diagnosis process:</strong><br>
+                        1. Deactivate all plugins<br>
+                        2. Test if issue resolved<br>
+                        3. Reactivate plugins one by one<br>
+                        4. Identify conflicting plugin<br>
+                        5. Contact plugin developer or find alternative<br>
+                        6. For theme conflicts, switch to default theme
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">6</span><strong class="highlight">Slow Website Performance</strong>
+                    <div class="instruction-detail">
+                        <strong>Quick fixes:</strong><br>
+                        • Clear all caches (plugin, browser, CDN)<br>
+                        • Optimize images (compress, use WebP)<br>
+                        • Remove unused plugins<br>
+                        • Enable caching plugin (WP Rocket)<br>
+                        • Use CDN (Cloudflare)<br>
+                        • Optimize database<br>
+                        • Upgrade hosting if needed<br>
+                        • Defer JavaScript loading<br>
+                        • Minify CSS/JS files
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">7</span><strong class="highlight">Hacked Website Recovery</strong>
+                    <div class="instruction-detail">
+                        <strong>Immediate actions:</strong><br>
+                        1. Take site offline (maintenance mode)<br>
+                        2. Change all passwords (hosting, FTP, database, admin)<br>
+                        3. Scan for malware (Wordfence, Sucuri)<br>
+                        4. Restore from clean backup (before hack date)<br>
+                        5. Update WordPress, plugins, themes<br>
+                        6. Check file permissions<br>
+                        7. Review user accounts (delete suspicious users)<br>
+                        8. Install security plugin<br>
+                        9. Monitor for 2 weeks after recovery
+                    </div>
+                    <div style="margin-top:5px">
+                        <span class="tech-badge">Wordfence</span>
+                        <span class="tech-badge">Sucuri</span>
+                        <span class="tech-badge">MalCare</span>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <span class="step-number">8</span><strong class="highlight">Emergency Contact Resources</strong>
+                    <div class="instruction-detail">
+                        • Hosting support (24/7 for good hosts)<br>
+                        • WordPress.org support forums<br>
+                        • Plugin/theme developer support<br>
+                        • Filipino WordPress FB groups<br>
+                        • Backup emergency recovery service<br>
+                        • Professional security cleanup services
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title" onclick="toggleSection(this)">Required Tools & Skills</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <strong class="highlight">Core Technologies:</strong><br>
+                    <span class="tech-badge">WordPress</span>
+                    <span class="tech-badge">Elementor Pro</span>
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">JavaScript ES6+</span>
+                    <span class="tech-badge">PHP 8+</span>
+                </div>
+                <div class="task-item">
+                    <strong class="highlight">Payment APIs:</strong><br>
+                    <span class="tech-badge">PayMaya</span>
+                    <span class="tech-badge">GCash</span>
+                    <span class="tech-badge">PayPal</span>
+                    <span class="tech-badge">Stripe</span>
+                </div>
+                <div class="task-item">
+                    <strong class="highlight">Virtual Tour:</strong><br>
+                    <span class="tech-badge">Pannellum</span>
+                    <span class="tech-badge">WebGL</span>
+                    <span class="tech-badge">360° Photography</span>
+                </div>
+                <div class="task-item">
+                    <strong class="highlight">Optimization Tools:</strong><br>
+                    <span class="tech-badge">WP Rocket</span>
+                    <span class="tech-badge">Cloudflare CDN</span>
+                    <span class="tech-badge">GTmetrix</span>
+                    <span class="tech-badge">Google PageSpeed</span>
+                </div>
+                <div class="task-item">
+                    <strong class="highlight">Security & Version Control:</strong><br>
+                    <span class="tech-badge">Git</span>
+                    <span class="tech-badge">GitHub</span>
+                    <span class="tech-badge">Wordfence</span>
+                    <span class="tech-badge">SSL/TLS</span>
+                </div>
+                <div class="task-item">
+                    <strong class="highlight">Testing & QA:</strong><br>
+                    <span class="tech-badge">BrowserStack</span>
+                    <span class="tech-badge">WAVE</span>
+                    <span class="tech-badge">Lighthouse</span>
+                    <span class="tech-badge">UptimeRobot</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" style="text-align:center; border-left:none; background:rgba(100,255,218,0.1)">
+            <strong class="highlight">📱 2026 Standards: PWA Ready • API-First • AI Integration • Accessibility (WCAG 2.1)</strong>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSection(element) {
+            element.classList.toggle('active');
+            const taskList = element.nextElementSibling;
+            taskList.classList.toggle('active');
+        }
+        
+        // Auto-expand first section
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstSection = document.querySelector('.section-title');
+            if (firstSection) {
+                toggleSection(firstSection);
+            }
+        });
+    </script>
+</body>
+</html>
